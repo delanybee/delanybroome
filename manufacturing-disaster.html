@@ -5,66 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manufacturing Disaster &middot; Delany Broome</title>
 
-<!-- Reading page. Full text of the working paper, hosted for the site.
-     Crosspost to Substack whenever you like. No dashes added in any chrome. -->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,0..100;1,9..144,100..900,0..100&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cg fill='none' stroke='%2337462B' stroke-width='3'%3E%3Cpath d='M20 58 V8'/%3E%3Cpath d='M20 24c-8 0-12-6-12-12 8 0 12 6 12 12z'/%3E%3Cpath d='M20 34c8 0 12-6 12-12-8 0-12 6-12 12z'/%3E%3C/g%3E%3Ccircle cx='20' cy='6' r='4' fill='%23EDBEE4'/%3E%3C/svg%3E">
 
-<style>
-:root{
-  --paper:#F6F1E7;--haze:#EFE7EE;--cream:#F3D0C3;--ink:#33402A;--forest:#37462B;--olive:#5F5420;
-  --sage:#AEA181;--terra:#EA785B;--terra-deep:#A84F3D;--lilac:#EDBEE4;--plum:#5A384B;--grape:#3F0013;
-  --display:"Fraunces",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;
-}
-header.art h1,article h2,article h3{font-variation-settings:"opsz" 144}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.75;-webkit-font-smoothing:antialiased}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.wrap{max-width:720px;margin:0 auto;padding:0 28px}
-a{color:var(--terra-deep)}
-
-nav{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(55,70,43,.12)}
-nav .nwrap{max-width:720px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:58px}
-.brand{font-family:var(--display);font-size:1.2rem;font-weight:500;text-decoration:none;color:var(--ink)}
-.brand .dot{color:var(--terra)}
-.back{font-size:.85rem;font-weight:500;text-decoration:none;color:var(--ink)}.back:hover{color:var(--terra-deep)}
-
-header.art{padding:68px 0 40px}
-.kicker{font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terra-deep);display:block;margin-bottom:18px}
-header.art h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,7vw,4.2rem);color:var(--forest);line-height:1;letter-spacing:-.02em}
-header.art .sub{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,3vw,1.6rem);color:var(--plum);margin-top:16px;line-height:1.25}
-.byline{margin-top:26px;font-size:.9rem;opacity:.8;border-top:1px solid rgba(55,70,43,.25);border-bottom:1px solid rgba(55,70,43,.25);padding:16px 0}
-.byline strong{color:var(--forest)}
-
-.abstract{background:var(--haze);border-radius:16px;padding:26px 30px;margin:30px 0 10px;font-size:.98rem}
-.abstract .lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--terra-deep);display:block;margin-bottom:10px}
-.keywords{font-size:.86rem;opacity:.8;margin:14px 0 0}
-
-article{padding:24px 0 60px;font-size:1.08rem}
-article h2{font-family:var(--display);font-weight:500;font-size:1.7rem;color:var(--forest);margin:48px 0 14px;line-height:1.1}
-article h3{font-family:var(--display);font-weight:500;font-size:1.25rem;color:var(--olive);margin:32px 0 10px}
-article p{margin:0 0 20px}
-sup a{color:var(--terra-deep);text-decoration:none;font-weight:600;font-size:.7em;padding:0 1px}
-sup a:hover{text-decoration:underline}
-
-.notes{border-top:2px solid var(--forest);margin-top:54px;padding-top:30px}
-.notes h2{margin-top:0}
-.notes ol,.refs{font-size:.84rem;line-height:1.6;color:var(--ink);opacity:.85}
-.notes ol{padding-left:22px}
-.notes li{margin-bottom:10px}
-.refs p{margin:0 0 12px;padding-left:24px;text-indent:-24px}
-.backtop{display:inline-block;margin-top:36px;font-size:.85rem;font-weight:600;text-decoration:none;color:var(--terra-deep)}
-
-footer{background:var(--grape);color:var(--cream);padding:40px 0;text-align:center;font-size:.85rem;margin-top:60px}
-footer a{color:var(--terra);text-decoration:none}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="page-essay">
 
 <nav><div class="nwrap">
   <a class="brand" href="index.html">Delany Broome<span class="dot">.</span></a>
@@ -75,7 +23,7 @@ footer a{color:var(--terra);text-decoration:none}
   <span class="kicker">Working paper &middot; 2026</span>
   <h1>Manufacturing Disaster</h1>
   <div class="sub">The political ecology of organized catastrophe</div>
-  <div class="byline"><strong>By Delany Broome</strong></div>
+  <div class="byline"><strong>By Delany Broome</strong> &middot; Published May 2026</div>
 
   <div class="abstract">
     <span class="lbl">Abstract</span>
@@ -126,6 +74,23 @@ footer a{color:var(--terra);text-decoration:none}
   <p>Scientific response capacity has been built over decades and was lost in months. The federal oil spill response apparatus took 35 years to develop from the foundation of OPA 90 to its 2024 form. The expertise embedded in NOAA's Office of Response and Restoration, the Scientific Support Coordinator corps, the National Centers for Coastal Ocean Science, and the National Weather Service forecast offices represents the accumulated work of careers. Once dispersed, this expertise does not reassemble on demand.</p>
   <p>The April 2025 rupture of an inactive well in Plaquemines Parish, Louisiana was contained within nine days through the coordinated deployment of the Coast Guard, the Louisiana Oil Spill Coordinator's Office, and NOAA scientific staff (NOAA OR&amp;R 2025). The infrastructure for that response was, in April 2025, still substantially intact. Each protective layer that contained the April rupture has now been dismantled, weakened, or allowed to expire. The 2026 Atlantic hurricane season begins on June 1. The Colorado State University outlook predicted above-normal activity (Klotzbach et al. 2026). The NOAA Climate Prediction Center seasonal outlook has not been released in part because the forecast capacity that produces it has been reduced or eliminated. Under current changing climate conditions, the next event will likely not be small, the architecture will not be standing, and the public, rather than the Responsible Party, will absorb a larger cost. The decision to produce this outcome was made by the administration in 2025, preceding any disaster yet knowing one will eventually arrive. The casualties will be counted later, by someone else, and attributed to a storm.</p>
 
+  <div class="sprig" aria-hidden="true">
+    <svg viewBox="0 0 180 36" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path vector-effect="non-scaling-stroke" d="M6 20 C46 17 104 23 166 18"/>
+      <path vector-effect="non-scaling-stroke" d="M24 19.6 C27 24 33 25.5 37 25 C34 22 29 20 24 19.6Z"/>
+      <path vector-effect="non-scaling-stroke" d="M44 18.6 C47 10 57 7 63 8 C60 14 52 18.4 44 18.6Z"/>
+      <path vector-effect="non-scaling-stroke" d="M44 18.6 C51 14 57 10.5 63 8"/>
+      <path vector-effect="non-scaling-stroke" d="M70 19.6 C74 27 84 30 90 29 C86 23.5 78 20 70 19.6Z"/>
+      <path vector-effect="non-scaling-stroke" d="M70 19.6 C77 23 83 26 90 29"/>
+      <path vector-effect="non-scaling-stroke" d="M98 20.4 C101 12 110 9 116 10 C113 16 106 20 98 20.4Z"/>
+      <path vector-effect="non-scaling-stroke" d="M98 20.4 C104 16 110 13 116 10"/>
+      <path vector-effect="non-scaling-stroke" d="M124 19.8 C128 26.5 137 29 142 28 C139 23 132 20.2 124 19.8Z"/>
+      <path vector-effect="non-scaling-stroke" d="M124 19.8 C130 23 136 25.5 142 28"/>
+      <path vector-effect="non-scaling-stroke" d="M150 18.8 C152 14 157 12.5 160 13"/>
+      <circle class="bud" cx="167" cy="17.6" r="2.6" stroke="none"/>
+    </svg>
+  </div>
+
   <div class="notes">
     <h2>Notes</h2>
     <ol>
@@ -171,7 +136,7 @@ footer a{color:var(--terra);text-decoration:none}
 
 </div></article>
 
-<footer><div class="wrap">&copy; 2026 Delany Broome &middot; <a href="index.html">Back to the site</a> &middot; <a href="mailto:delany_broome@berkeley.edu">Email</a> &middot; <a href="https://www.linkedin.com/in/delany-broome/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://substack.com/@delanybroome" target="_blank" rel="noopener">Substack</a></div></footer>
+<footer><div class="wrap">&copy; 2026 Delany Broome &middot; <a href="index.html">Back to the site</a> &middot; <a href="mailto:delanybroome@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/delany-broome/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://substack.com/@delanybroome" target="_blank" rel="noopener">Substack</a></div></footer>
 
 </body>
 </html>

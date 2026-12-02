@@ -5,341 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Delany Broome</title>
 
-
-<!--
-  ========================================================================
-  HOW TO USE THIS
-  ========================================================================
-  1. PHOTOS: every photo slot is a <div class="photo ..."> with a label.
-     To drop in one of your own images, replace the whole div with:
-        <img class="photo ..." src="images/yourfile.jpg" alt="describe it">
-     keep the same class so it stays in the right frame/shape.
-  2. LINKS: search for href="#" and point them at your real pages
-     (delanybee.github.io/amcvaccine, etc), email, and LinkedIn.
-  3. DEPLOY: save as index.html in a GitHub repo, turn on Pages, done.
-  Voice rule honored throughout: no em dashes, no en dashes.
-  ========================================================================
--->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,0..100;1,9..144,100..900,0..100&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cg fill='none' stroke='%2337462B' stroke-width='3'%3E%3Cpath d='M20 58 V8'/%3E%3Cpath d='M20 24c-8 0-12-6-12-12 8 0 12 6 12 12z'/%3E%3Cpath d='M20 34c8 0 12-6 12-12-8 0-12 6-12 12z'/%3E%3C/g%3E%3Ccircle cx='20' cy='6' r='4' fill='%23EDBEE4'/%3E%3C/svg%3E">
 
-<style>
-:root{
-  --paper:#F6F1E7;        /* warm cream ground */
-  --haze:#EFE7EE;         /* soft lilac wash, alternating ground */
-  --cream:#F3D0C3;        /* sweet cream block */
-  --ink:#33402A;          /* deep leaf, text */
-  --forest:#37462B;       /* palm leaf */
-  --olive:#5F5420;        /* grasslands */
-  --sage:#AEA181;         /* dried edamame */
-  --terra:#EA785B;        /* terra cotta accent */
-  --terra-deep:#A84F3D;   /* wilted brown */
-  --lilac:#EDBEE4;
-  --lilac-soft:#E3CDDD;
-  --bluebell:#A1A8BE;
-  --plum:#5A384B;         /* dulcet violet */
-  --grape:#3F0013;        /* deep maroon */
-
-  --display:"Fraunces",Georgia,serif;
-  --body:"Hanken Grotesk",system-ui,sans-serif;
-
-  --maxw:1180px;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--body);
-  font-weight:400;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-
-/* grain overlay for atmosphere */
-body::after{
-  content:"";
-  position:fixed;inset:0;
-  pointer-events:none;z-index:9999;
-  opacity:.04;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-
-/* labels / kickers */
-.kicker{
-  font-family:var(--body);
-  font-weight:600;
-  font-size:.72rem;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:var(--terra-deep);
-}
-
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.01em;font-variation-settings:"opsz" 144}
-h2 em,h3 em{font-style:italic;font-variation-settings:"opsz" 144}
-.it{font-style:italic}
-
-/* ===================== NAV ===================== */
-nav{
-  position:sticky;top:0;z-index:100;
-  background:rgba(246,241,231,.82);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid rgba(55,70,43,.12);
-}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-family:var(--display);font-size:1.35rem;font-weight:500;letter-spacing:-.01em}
-.brand .dot{color:var(--terra)}
-.navlinks{display:flex;gap:30px;align-items:center}
-.navlinks a{
-  color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:500;
-  letter-spacing:.02em;position:relative;padding:4px 0;
-}
-.navlinks a::after{
-  content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;
-  background:var(--terra);transition:width .35s ease;
-}
-.navlinks a:hover::after{width:100%}
-.navlinks .say{
-  background:var(--forest);color:var(--paper);padding:9px 18px;border-radius:40px;
-}
-.navlinks .say::after{display:none}
-.navlinks .say:hover{background:var(--terra-deep)}
-@media(max-width:760px){.navlinks a:not(.say){display:none}}
-
-/* ===================== HERO ===================== */
-.hero{padding:60px 0 0}
-.hero .kicker{display:block}
-.heroframe{
-  position:relative;
-  border-radius:280px 280px 24px 24px;
-  overflow:hidden;
-  height:min(64vh,560px);
-  width:100%;
-  object-fit:cover;
-  background:
-    radial-gradient(120% 90% at 30% 20%, #c8d3b4 0%, transparent 55%),
-    radial-gradient(120% 120% at 80% 90%, var(--lilac) 0%, transparent 60%),
-    linear-gradient(160deg,#9fb083,#7d915f 60%,var(--forest));
-  display:flex;align-items:center;justify-content:center;
-}
-/* scrim keeps the name and labels legible over any photo */
-.heroframe::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to bottom, rgba(0,0,0,.12) 0%, transparent 30%, transparent 55%, rgba(45,55,35,.45) 100%);
-}
-.heroframe .ph-label{color:rgba(255,255,255,.9);position:relative;z-index:2}
-.heronames{
-  position:relative;
-  margin-top:-78px;
-  text-align:center;
-  z-index:5;
-  mix-blend-mode:normal;
-}
-.heronames h1{
-  font-size:clamp(3.6rem,15vw,12rem);
-  color:var(--forest);
-  letter-spacing:-.03em;
-  line-height:.88;
-}
-.herosub{
-  max-width:640px;margin:26px auto 0;text-align:center;
-  display:flex;flex-direction:column;align-items:center;gap:14px;
-}
-.herosub .line{
-  font-family:var(--display);font-style:italic;font-weight:400;
-  font-size:clamp(1.3rem,3.2vw,1.9rem);color:var(--terra-deep);
-}
-.herosub p{max-width:540px;color:var(--ink);opacity:.85;font-size:1.02rem}
-.sprig{display:block;margin:34px auto 0;width:30px;opacity:.6}
-
-/* ===================== SECTION SHELL ===================== */
-section{padding:120px 0}
-.sechead{display:block;margin-bottom:24px;border-left:2px solid var(--lilac);padding-left:22px}
-.sechead .eyebrow{font-family:var(--body);font-weight:600;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra-deep);margin-bottom:8px;display:block}
-.sechead h2{font-size:clamp(2.6rem,6vw,4.4rem);color:var(--forest);line-height:1}
-.lede{max-width:620px;font-size:1.08rem;color:var(--ink);opacity:.85;margin-bottom:48px}
-.sec-intro{display:grid;grid-template-columns:1fr 2fr;gap:24px 48px;align-items:start;margin-bottom:48px}
-.sec-intro .sechead{margin-bottom:0}
-.sec-intro .lede{margin-bottom:0;align-self:center}
-@media(max-width:680px){.sec-intro{grid-template-columns:1fr}}
-
-/* ===================== THE BRAID ===================== */
-.braid{background:var(--haze);position:relative}
-.braid .inner{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
-.braid h2{font-size:clamp(2.2rem,5vw,3.6rem);color:var(--forest);margin-bottom:24px}
-.braid h2 .it{color:var(--terra-deep)}
-.braid p{font-size:1.12rem;line-height:1.7;max-width:42ch}
-.flowerimg{
-  width:100%;aspect-ratio:1;
-  background:
-    radial-gradient(circle at 40% 35%, #f4c9b6, transparent 55%),
-    linear-gradient(150deg,var(--terra),var(--terra-deep) 70%,var(--plum));
-  -webkit-mask:var(--flower) center/contain no-repeat;
-  mask:var(--flower) center/contain no-repeat;
-  display:flex;align-items:center;justify-content:center;
-}
-.flowerimg .ph-label{color:rgba(255,255,255,.9)}
-:root{--flower:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M50 4c11 0 16 14 11 23 11-6 25 0 25 12 0 13-14 18-25 12 5 9 0 23-11 23s-16-14-11-23c-11 6-25 1-25-12 0-12 14-18 25-12C34 18 39 4 50 4z'/%3E%3C/svg%3E")}
-@media(max-width:800px){.braid .inner{grid-template-columns:1fr;gap:36px}}
-
-/* ===================== WORK ===================== */
-.worklist{display:grid;gap:0;border-top:1px solid rgba(55,70,43,.2)}
-.workrow{
-  position:relative;
-  display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:start;
-  padding:30px 8px;border-bottom:1px solid rgba(55,70,43,.2);
-  text-decoration:none;color:inherit;transition:background .35s,padding-left .35s;
-}
-.workrow::before{
-  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
-  width:4px;height:0;background:var(--lilac);border-radius:4px;transition:height .35s ease;
-}
-.workrow:hover{background:rgba(237,190,228,.16);padding-left:22px}
-.workrow:hover::before{height:72%}
-.worknum{font-family:var(--display);font-size:1.1rem;color:var(--terra-deep);padding-top:6px}
-.workrow h3{font-size:1.7rem;color:var(--forest);margin-bottom:8px;line-height:1.1}
-.workrow p{font-size:.98rem;opacity:.82;max-width:60ch}
-.worktag{
-  font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
-  color:var(--olive);white-space:nowrap;padding-top:8px;text-align:right;
-}
-.workrow .arrow{display:inline-block;color:var(--terra);font-weight:600;font-size:.9rem;margin-top:10px;font-family:var(--body)}
-@media(max-width:680px){.workrow{grid-template-columns:auto 1fr}.worktag{display:none}}
-
-/* ===================== FIELD NOTES ===================== */
-.notes{background:var(--forest);color:var(--paper)}
-.notes .kicker{color:var(--lilac)}
-.notes h2{color:var(--paper)}
-.notes .lede{color:var(--paper);opacity:.8}
-.notegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.note{
-  background:rgba(246,241,231,.06);border:1px solid rgba(246,241,231,.18);
-  border-radius:18px;padding:28px;transition:transform .35s,background .35s;
-}
-.note:hover{transform:translateY(-6px);background:rgba(246,241,231,.1)}
-.note .nt{
-  display:inline-block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
-  font-weight:700;padding:5px 12px;border-radius:30px;margin-bottom:18px;
-}
-.nt.policy{background:var(--terra);color:var(--grape)}
-.nt.garden{background:#C6D2AE;color:var(--forest)}
-.nt.tarot{background:var(--lilac);color:var(--grape)}
-.note h3{font-size:1.5rem;color:var(--paper);margin-bottom:12px;line-height:1.1}
-.note p{font-size:.94rem;opacity:.78}
-@media(max-width:800px){.notegrid{grid-template-columns:1fr}}
-
-/* ===================== PHOTOGRAPHS ===================== */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.gphoto{
-  aspect-ratio:4/5;display:flex;align-items:flex-end;
-  padding:20px;color:var(--paper);position:relative;overflow:hidden;
-  border-radius:16px;object-fit:cover;width:100%;
-  transition:transform .4s ease;
-}
-.gphoto::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to top, rgba(45,55,35,.5), transparent 55%)}
-.gphoto:hover{transform:scale(1.015)}
-.gphoto .cap{font-family:var(--display);font-style:italic;font-size:1.25rem;z-index:2;position:relative;text-shadow:0 1px 12px rgba(0,0,0,.4);opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
-.gphoto:hover .cap{opacity:1;transform:translateY(0)}
-.g1{background:linear-gradient(160deg,#9fb083,var(--forest))}
-.g2{background:linear-gradient(160deg,var(--lilac),var(--plum))}
-.g3{background:linear-gradient(160deg,#d98c72,var(--terra-deep))}
-.g4{background:linear-gradient(160deg,#c9d2ae,var(--olive))}
-.g5{background:linear-gradient(160deg,#e7c6df,var(--plum))}
-.g6{background:linear-gradient(160deg,#e0b48f,var(--terra-deep))}
-@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr}}
-
-/* ===================== WRITING ===================== */
-.writing{background:var(--haze)}
-.writelist{display:grid;gap:20px}
-.writerow{
-  position:relative;
-  display:flex;justify-content:space-between;align-items:baseline;gap:24px;
-  padding:24px 4px 24px 0;border-bottom:1px solid rgba(55,70,43,.18);
-  text-decoration:none;color:inherit;transition:transform .35s,padding-left .35s;
-}
-.writerow::before{
-  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
-  width:4px;height:0;background:var(--lilac);border-radius:4px;transition:height .35s ease;
-}
-.writerow:hover{transform:none;padding-left:18px}
-.writerow:hover::before{height:64%}
-.writerow h3{font-size:1.5rem;color:var(--forest)}
-.writerow p{font-size:.95rem;opacity:.78;margin-top:6px;max-width:54ch}
-.writerow .meta{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-deep);font-weight:600;white-space:nowrap}
-
-/* ===================== FOOTER ===================== */
-footer{background:var(--grape);color:var(--cream);padding:90px 0 50px}
-footer .kicker{color:var(--terra)}
-footer h2{font-size:clamp(2.6rem,8vw,5rem);color:var(--cream);margin:14px 0 26px;line-height:.95}
-footer p{max-width:56ch;opacity:.82;font-size:1.05rem;margin-bottom:34px}
-.foot-contact{display:flex;gap:16px;flex-wrap:wrap}
-.foot-contact a{
-  color:var(--grape);background:var(--cream);text-decoration:none;
-  padding:12px 24px;border-radius:40px;font-weight:600;font-size:.92rem;transition:background .3s,color .3s;
-}
-.foot-contact a:hover{background:var(--terra);color:var(--cream)}
-.footbar{margin-top:60px;padding-top:24px;border-top:1px solid rgba(243,208,195,.25);
-  display:flex;justify-content:space-between;font-size:.8rem;opacity:.65;flex-wrap:wrap;gap:8px}
-
-/* ===================== PLACEHOLDER LABEL ===================== */
-.ph-label{
-  font-family:var(--body);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
-  font-weight:600;display:flex;align-items:center;gap:8px;
-}
-
-/* ===================== REVEAL ===================== */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-.hero .kicker,.heronames,.herosub{opacity:0;animation:rise .9s ease forwards}
-.heronames{animation-delay:.15s}.herosub{animation-delay:.35s}
-@keyframes rise{to{opacity:1;transform:none}from{transform:translateY(20px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
-
-/* ===================== TRACK RECORD ===================== */
-.track-rec{background:var(--paper);color:var(--forest);border-top:2px solid var(--forest);padding:80px 0}
-#photos{padding:80px 0}
-.track-rec .kicker{color:var(--terra-deep)}
-.track-rec h2{color:var(--forest)}
-.timeline{border-top:1px solid rgba(55,70,43,.3);margin-top:8px}
-.trow{
-  display:grid;grid-template-columns:1fr 2fr auto;gap:24px;align-items:baseline;
-  padding:22px 4px;border-bottom:1px solid rgba(55,70,43,.3);
-}
-.trow .role{font-family:var(--display);font-size:1.25rem;color:var(--forest);line-height:1.15}
-.trow .org{font-size:.82rem;color:var(--grape);opacity:.9;margin-top:4px;font-weight:600}
-.trow .desc{font-size:.96rem;opacity:.85}
-.trow .yr{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--grape);white-space:nowrap;text-align:right}
-.creds{margin-top:30px;font-size:.95rem;line-height:1.7;opacity:.9}
-.creds strong{font-weight:600}
-.cvbtn{
-  display:inline-block;margin-top:26px;background:var(--forest);color:var(--paper);
-  text-decoration:none;padding:13px 28px;border-radius:40px;font-weight:600;font-size:.92rem;
-  transition:background .3s,transform .3s;
-}
-.cvbtn:hover{background:var(--grape);transform:translateY(-2px)}
-@media(max-width:700px){.trow{grid-template-columns:1fr}.trow .yr{text-align:left}}
-.sprig-div{text-align:center;padding:14px 0}
-.sprig-div svg{width:28px;height:auto;opacity:.35;color:var(--forest);display:inline-block}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="page-home">
 
 <nav>
   <div class="wrap">
     <span class="brand">Delany Broome<span class="dot">.</span></span>
-    <div class="navlinks">
-      <a href="about.html">About</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#what-i-do">What I Do</a>
       <a href="#work">Projects</a>
-      <a href="#notes">Field Notes</a>
+      <a href="#writing">Writing &amp; Research</a>
+      <a href="#experience">Experience</a>
       <a href="#photos">Photographs</a>
+      <a href="about.html">About</a>
       <a href="cv.html">CV</a>
       <a class="say" href="#hello">Say hello</a>
     </div>
@@ -350,29 +35,71 @@ footer p{max-width:56ch;opacity:.82;font-size:1.05rem;margin-bottom:34px}
 <header class="hero">
   <div class="wrap">
     <div class="heroframe">
-      <img src="assets/img/dusk.jpg" alt="Pink dusk over the ocean from a coastal bluff." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:0">
+      <img src="assets/img/dusk.jpg" alt="Pink dusk over the ocean from a coastal bluff.">
     </div>
     <div class="heronames">
       <h1>Delany Broome</h1>
     </div>
     <div class="herosub">
-      <span class="kicker">Climate Scientist &nbsp;&middot;&nbsp; Disaster Preparedness &nbsp;&middot;&nbsp; Bay Area</span>
-      <span class="line">Climate scientist working on how California prepares for disaster.</span>
+      <span class="kicker">Environmental Scientist &nbsp;&middot;&nbsp; Fort Collins, Colorado</span>
+      <span class="line">Environmental scientist working across climate solutions, environmental compliance, and emergency preparedness.</span>
     </div>
   </div>
 </header>
 
-<!-- ===================== THE BRAID ===================== -->
-<section class="braid">
-  <div class="wrap inner">
-    <div class="reveal">
-      <h2>The <em>throughline</em></h2>
-      <p>Water chemistry, pollution response, and the data systems behind environmental decisions. A planter of gardens and a believer in tomorrow.</p>
-      <p style="margin-top:18px"><a href="about.html" style="color:var(--terra-deep);font-weight:600;text-decoration:none">More about me &rarr;</a></p>
+<div class="divider">
+<div class="sprig" aria-hidden="true">
+  <svg viewBox="0 0 180 36" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path vector-effect="non-scaling-stroke" d="M6 20 C46 17 104 23 166 18"/>
+    <path vector-effect="non-scaling-stroke" d="M24 19.6 C27 24 33 25.5 37 25 C34 22 29 20 24 19.6Z"/>
+    <path vector-effect="non-scaling-stroke" d="M44 18.6 C47 10 57 7 63 8 C60 14 52 18.4 44 18.6Z"/>
+    <path vector-effect="non-scaling-stroke" d="M44 18.6 C51 14 57 10.5 63 8"/>
+    <path vector-effect="non-scaling-stroke" d="M70 19.6 C74 27 84 30 90 29 C86 23.5 78 20 70 19.6Z"/>
+    <path vector-effect="non-scaling-stroke" d="M70 19.6 C77 23 83 26 90 29"/>
+    <path vector-effect="non-scaling-stroke" d="M98 20.4 C101 12 110 9 116 10 C113 16 106 20 98 20.4Z"/>
+    <path vector-effect="non-scaling-stroke" d="M98 20.4 C104 16 110 13 116 10"/>
+    <path vector-effect="non-scaling-stroke" d="M124 19.8 C128 26.5 137 29 142 28 C139 23 132 20.2 124 19.8Z"/>
+    <path vector-effect="non-scaling-stroke" d="M124 19.8 C130 23 136 25.5 142 28"/>
+    <path vector-effect="non-scaling-stroke" d="M150 18.8 C152 14 157 12.5 160 13"/>
+    <circle class="bud" cx="167" cy="17.6" r="2.6" stroke="none"/>
+  </svg>
+</div>
+</div>
+
+<!-- ===================== WHAT I DO ===================== -->
+<section id="what-i-do" class="practice">
+  <div class="wrap">
+    <div class="sec-intro">
+      <div class="sechead reveal"><span class="eyebrow">areas of practice</span><h2>What I Do</h2></div>
+      <p class="lede reveal">Environmental scientist working across climate solutions, environmental compliance, and emergency preparedness, with the data systems that connect them.</p>
     </div>
-    <div class="reveal">
-      <div class="flowerimg" role="img" aria-label="Glacier ice, layered and textured." style="background-image:url(assets/img/glacier.jpg);background-size:cover;background-position:center"></div>
+    <div class="practicegrid">
+      <div class="pcard reveal">
+        <span class="pnum">01</span>
+        <h3>Climate Solutions</h3>
+        <p>Designed an Advance Market Commitment mechanism for methane-reducing livestock technologies with Spark Climate Solutions, built on a benefit-cost analysis and a $534 million budget-ceiling model.</p>
+        <div class="keys">Decarbonization &middot; Methane &middot; Climate risk &middot; Market mechanisms</div>
+      </div>
+      <div class="pcard reveal">
+        <span class="pnum">02</span>
+        <h3>Environmental Compliance &amp; Remediation</h3>
+        <p>Supports oil and gas well decommissioning and soil and groundwater remediation on Colorado's Front Range. Grounded in RCRA hazardous waste characterization by TCLP and data work on waters affected by Superfund sites.</p>
+        <div class="keys">RCRA &middot; CERCLA &middot; Clean Water Act &middot; Soil and groundwater &middot; Well decommissioning</div>
+      </div>
+      <div class="pcard reveal">
+        <span class="pnum">03</span>
+        <h3>Emergency Management &amp; Preparedness</h3>
+        <p>Led the 2026 State of California Oil Spill Contingency Plan to publication across more than 110 federal, state, tribal, and industry partners. Deployed for post-fire water quality response after the 2018 Camp Fire.</p>
+        <div class="keys">ICS/NIMS &middot; SEMS &middot; Contingency planning &middot; Spill response</div>
+      </div>
+      <div class="pcard reveal">
+        <span class="pnum">04</span>
+        <h3>Environmental Data &amp; Operations</h3>
+        <p>Managed a statewide environmental data program and built Python, SQL, and Tableau tools that cut data processing time by 30 percent, while coordinating laboratory services across regional programs.</p>
+        <div class="keys">Python &middot; SQL &middot; GIS &middot; Tableau &middot; Data systems &middot; Program management</div>
+      </div>
     </div>
+    <a class="morelink reveal" href="about.html">More about me &rarr;</a>
   </div>
 </section>
 
@@ -386,8 +113,8 @@ footer p{max-width:56ch;opacity:.82;font-size:1.05rem;margin-bottom:34px}
     <div class="worklist">
       <a class="workrow reveal" href="https://wildlife.ca.gov/OSPR/Contingency" target="_blank" rel="noopener">
         <span class="worknum">01</span>
-        <div><h3>2026 State Oil Spill Contingency Plan</h3>
-          <p>Lead author. Coordinated 110 plus federal, state, tribal, and industry partners into one plan California can act on, integrating renewable fuels, lithium-ion, and offshore wind preparedness.<br><span class="arrow">See it at OSPR &rarr;</span></p></div>
+        <div><h3>2026 State of California Oil Spill Contingency Plan</h3>
+          <p>Lead author. Carried a five-year revision to publication on schedule, coordinating more than 110 federal, state, tribal, and industry partners and bringing renewable fuels, lithium-ion, and offshore wind into state response doctrine as emerging risks.<br><span class="arrow">See it at OSPR &rarr;</span></p></div>
         <span class="worktag">OSPR &middot; 2026</span>
       </a>
       <a class="workrow reveal" href="https://delanybee.github.io/methanecasestudy/" target="_blank" rel="noopener">
@@ -407,64 +134,119 @@ footer p{max-width:56ch;opacity:.82;font-size:1.05rem;margin-bottom:34px}
 </section>
 
 <!-- ===================== FIELD NOTES ===================== -->
-<section id="notes" class="writing">
+<section id="writing" class="writing">
   <div class="wrap">
-    <div class="sechead reveal"><span class="eyebrow">what I've written</span><h2>Field <em>Notes</em></h2></div>
-    <p class="lede reveal">Essays and shorter pieces on climate, oil, and the systems that respond to disaster.</p>
-    <div class="writelist">
-      <a class="writerow reveal" href="manufacturing-disaster.html">
-        <div><h3>Manufacturing Disaster</h3>
-          <p>The political ecology of organized catastrophe. How three federal disaster programs were dismantled in 2025, and what that engineers for the next Gulf storm.</p></div>
-        <span class="meta">Working paper</span>
-      </a>
-      <a class="writerow reveal" href="hides-an-empire.html">
-        <div><h3>How the Oil Industry Hides an Empire</h3>
-          <p>California's oil infrastructure read as a land-owning business, with the interactive map that assembles it whole.</p></div>
-        <span class="meta">Essay &middot; Interactive map</span>
-      </a>
-      <a class="writerow reveal" href="inheritance-problem.html">
-        <div><h3>The Inheritance Problem</h3>
-          <p>Cold War waste, California's nuclear legacy, and why contingency stopped being a backup plan and became the plan.</p></div>
-        <span class="meta">Independent study</span>
-      </a>
-      <a class="writerow reveal" href="https://substack.com/@delanybroome" target="_blank" rel="noopener">
-        <div><h3>On Substack</h3>
-          <p>Looser pieces, and the version of an essay I usually write for myself first.</p></div>
-        <span class="meta">Newsletter</span>
-      </a>
+    <div class="sechead reveal"><span class="eyebrow">what I've written</span><h2>Writing &amp; Research</h2></div>
+    <p class="lede reveal">Essays and research on infrastructure, accountability, and the systems that respond to disaster.</p>
+    <div class="wgrid">
+      <article class="wcard feature reveal">
+        <div>
+          <div class="wmeta"><span class="wtag">Essay</span><span>Published May 2026</span></div>
+          <h3>How the Oil Industry Hides an Empire</h3>
+        </div>
+        <div>
+          <p>Oil infrastructure, land tenure, and legacy well liabilities sit in the public record in pieces. Assembling them into one view shows how much of an industry's footprint escapes accountability, and who is left holding the cost.</p>
+          <div class="wlinks"><a href="hides-an-empire.html">Read &rarr;</a><a href="https://delanybee.github.io/howtohideaoilempire/" target="_blank" rel="noopener">Open the map &rarr;</a></div>
+        </div>
+      </article>
+      <article class="wcard reveal">
+        <div class="wmeta"><span class="wtag">Working paper</span><span>Published May 2026</span></div>
+        <h3>Manufacturing Disaster</h3>
+        <p>How the 2025 dismantling of federal disaster and spill response programs moves the cost of the next catastrophe from industry onto the public.</p>
+        <div class="wlinks"><a href="manufacturing-disaster.html">Read &rarr;</a></div>
+      </article>
+      <article class="wcard reveal">
+        <div class="wmeta"><span class="wtag">Independent study</span><span>Published May 2026</span></div>
+        <h3>The Inheritance Problem</h3>
+        <p>Decades of nuclear waste with no permanent home, and what that teaches about infrastructure built without a plan for its end.</p>
+        <div class="wlinks"><a href="inheritance-problem.html">Read &rarr;</a></div>
+      </article>
+      <article class="wcard reveal">
+        <div class="wmeta"><span class="wtag">Newsletter</span><span>Ongoing</span></div>
+        <h3>On Substack</h3>
+        <p>Looser pieces on climate, preparedness, and accountability, and the version of an essay I usually write for myself first.</p>
+        <div class="wlinks"><a href="https://substack.com/@delanybroome" target="_blank" rel="noopener">Read &rarr;</a></div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ===================== TRACK RECORD ===================== -->
-<section class="track-rec">
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience" class="experience">
   <div class="wrap">
-    <div class="sechead reveal"><span class="eyebrow">where I've worked</span><h2>Track <em>record</em></h2></div>
-    <p class="lede reveal" style="color:var(--forest);opacity:.85">Eight years inside California's environmental agencies, from the lab bench to statewide coordination.</p>
-    <div class="timeline">
-      <div class="trow reveal">
-        <div><div class="role">ACP Coordinator, Marine Oil Spill Response Planning</div><div class="org">Office of Spill Prevention and Response</div></div>
-        <div class="desc">Lead author of the 2026 State Oil Spill Contingency Plan. California's Area Committee Chair Representative to U.S. EPA Region IX, with oversight of six Coastal Area Contingency Plans under the Clean Water Act and OPA 90.</div>
-        <div class="yr">2024 to 2025</div>
+    <div class="sechead reveal"><span class="eyebrow">where I've worked</span><h2>Experience</h2></div>
+    <p class="lede reveal">More than eight years across regulatory, scientific, and emergency preparedness programs, from the laboratory bench to statewide coordination, and now to well decommissioning and remediation.</p>
+    <div class="xlist">
+      <div class="xrow reveal">
+        <div class="yr">Sep 2026 to Present</div>
+        <div>
+          <div class="role">Senior Scientist II</div><div class="org">Onterris, Loveland, Colorado</div>
+          <ul>
+            <li>Supports oil and gas well decommissioning and soil and groundwater remediation on Colorado's Front Range.</li>
+            <li>Prepares site investigation and remediation workplans and regulatory reporting, backed by defensible soil and water data.</li>
+          </ul>
+        </div>
       </div>
-      <div class="trow reveal">
-        <div><div class="role">Statewide Chemistry Data Manager</div><div class="org">State Water Resources Control Board</div></div>
-        <div class="desc">Ran chemistry, field, and time-series data for California's surface water monitoring program. Built Python, SQL, and Tableau tools for the CEDEN backend that cut processing time by 30 percent.</div>
-        <div class="yr">2019 to 2024</div>
+      <div class="xrow reveal">
+        <div class="yr">Jul 2024 to Aug 2025</div>
+        <div>
+          <div class="role">Area Contingency Plan Program Manager</div><div class="org">California Office of Spill Prevention and Response, CDFW</div>
+          <ul>
+            <li>Led the 2026 State of California Oil Spill Contingency Plan to publication on schedule, coordinating more than 110 federal, state, tribal, and industry partners.</li>
+            <li>Audited worst-case discharge analyses in industry contingency plans statewide under 40 CFR 300.324, guiding noncompliant plans into compliance.</li>
+          </ul>
+        </div>
       </div>
-      <div class="trow reveal">
-        <div><div class="role">Scientific Aid</div><div class="org">Central Valley Water Board</div></div>
-        <div class="desc">Deployed for post-fire water quality response after the 2018 Camp Fire. Recognized as Employee of the Month for response work.</div>
-        <div class="yr">2017 to 2019</div>
+      <div class="xrow reveal">
+        <div class="yr">Jun 2019 to Jul 2024</div>
+        <div>
+          <div class="role">Statewide Chemistry Data Manager</div><div class="org">State Water Resources Control Board</div>
+          <ul>
+            <li>Managed statewide chemistry, field, and time-series data for California's surface water monitoring program, including waters affected by Superfund sites.</li>
+            <li>Built Python, SQL, and Tableau tools that cut data processing time by 30 percent and improved QA/QC transparency.</li>
+          </ul>
+        </div>
       </div>
-      <div class="trow reveal">
-        <div><div class="role">Lab Assistant Technician</div><div class="org">Salt River Project Environmental Quality Lab</div></div>
-        <div class="desc">Water, soil, and hazardous materials analysis for Arizona's primary public utility, by EPA standard methods.</div>
-        <div class="yr">2013 to 2016</div>
+      <div class="xrow reveal">
+        <div class="yr">Feb 2017 to Jun 2019</div>
+        <div>
+          <div class="role">Scientific Aid</div><div class="org">Central Valley Regional Water Quality Control Board</div>
+          <ul>
+            <li>Deployed for post-fire water quality response after the 2018 Camp Fire; recognized as Employee of the Month for performance under emergency conditions.</li>
+            <li>Conducted bacterial analysis, TMDL sampling, and data management for the SWAMP and Mercury TMDL programs.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="xrow reveal">
+        <div class="yr">Jan 2013 to Feb 2016</div>
+        <div>
+          <div class="role">Lab Assistant Technician</div><div class="org">Salt River Project Environmental Quality Lab</div>
+          <ul>
+            <li>Characterized hazardous waste by TCLP, including coal ash and scrubber sludge from the Navajo Generating Station.</li>
+            <li>Analyzed water, soil, and hazardous materials by EPA methods, including samples supporting Superfund site investigations in Arizona.</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <p class="creds reveal"><strong>Education.</strong> M.S. Climate Change Solutions, UC Berkeley (2026). Professional Certificate, Data Analytics, UC Davis (2023). B.S. Chemistry, Arizona State University, The Honors College (2015).<br>
-    <strong>Certifications.</strong> NIMS ICS 100 to 800. SEMS. 48-Hour HAZWOPER. EROS.</p>
+    <div class="credgrid">
+      <div class="credbox reveal">
+        <h3>Education</h3>
+        <ul>
+          <li>M.S. Climate Change Solutions, UC Berkeley, 2026</li>
+          <li>Professional Certificate, Data Analytics, UC Davis, 2023</li>
+          <li>B.S. Chemistry, Arizona State University, Barrett, The Honors College, 2015</li>
+        </ul>
+      </div>
+      <div class="credbox reveal">
+        <h3>Certifications</h3>
+        <ul>
+          <li>NIMS ICS 100, 200, 300, 400, 700, 800</li>
+          <li>SEMS</li>
+          <li>48-Hour HAZWOPER</li>
+          <li>EROS (Environmental Response to Oil Spills)</li>
+        </ul>
+      </div>
+    </div>
     <a class="cvbtn reveal" href="cv.html">Read the full CV &rarr;</a>
   </div>
 </section>
@@ -475,12 +257,12 @@ footer p{max-width:56ch;opacity:.82;font-size:1.05rem;margin-bottom:34px}
     <div class="sechead reveal"><span class="eyebrow">what I've seen</span><h2>Photographs</h2></div>
     <p class="lede reveal">A study of light, water, and terrain. Shot on a Sony Alpha 6600.</p>
     <div class="gallery">
-      <div class="gphoto g1 reveal"><img src="assets/img/glacier.jpg" alt="Glacier ice, layered and textured, Iceland." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 10%;transform:scale(1.08);transform-origin:center top;z-index:0"><span class="cap">Iceland</span></div>
-      <div class="gphoto g2 reveal"><img src="assets/img/harbor.jpg" alt="Copenhagen harbour, a boat cutting through blue water." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 65%;z-index:0"><span class="cap">Copenhagen</span></div>
-      <div class="gphoto g3 reveal"><img src="assets/img/peacock.jpg" alt="A peacock, up close, Copenhagen." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:0"><span class="cap">Copenhagen</span></div>
-      <div class="gphoto g4 reveal"><img src="assets/img/horse.jpg" alt="Horses grazing on a green hillside, Iceland." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 75%;z-index:0"><span class="cap">Iceland</span></div>
-      <div class="gphoto g5 reveal"><img src="assets/img/church.jpg" alt="A turf church in a green valley, Iceland." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;z-index:0"><span class="cap">Iceland</span></div>
-      <div class="gphoto g6 reveal"><img src="assets/img/headland.jpg" alt="Figures silhouetted on a California headland at sunset." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:0"><span class="cap">California coast</span></div>
+      <figure class="photo reveal"><div class="mat"><div class="ph"><img class="pos-glacier" src="assets/img/glacier.jpg" alt="Glacier ice, layered and textured, Iceland."></div></div><figcaption>Iceland</figcaption></figure>
+      <figure class="photo reveal"><div class="mat"><div class="ph"><img class="pos-harbor" src="assets/img/harbor.jpg" alt="Copenhagen harbour, a boat cutting through blue water."></div></div><figcaption>Copenhagen</figcaption></figure>
+      <figure class="photo reveal"><div class="mat"><div class="ph"><img src="assets/img/peacock.jpg" alt="A peacock, up close, Copenhagen."></div></div><figcaption>Copenhagen</figcaption></figure>
+      <figure class="photo reveal"><div class="mat"><div class="ph"><img class="pos-horse" src="assets/img/horse.jpg" alt="Horses grazing on a green hillside, Iceland."></div></div><figcaption>Iceland</figcaption></figure>
+      <figure class="photo reveal"><div class="mat"><div class="ph"><img class="pos-church" src="assets/img/church.jpg" alt="A turf church in a green valley, Iceland."></div></div><figcaption>Iceland</figcaption></figure>
+      <figure class="photo reveal"><div class="mat"><div class="ph"><img class="pos-headland" src="assets/img/headland.jpg" alt="Figures silhouetted on a California headland at sunset."></div></div><figcaption>California coast</figcaption></figure>
     </div>
   </div>
 </section>
@@ -488,11 +270,10 @@ footer p{max-width:56ch;opacity:.82;font-size:1.05rem;margin-bottom:34px}
 <!-- ===================== FOOTER ===================== -->
 <footer id="hello">
   <div class="wrap">
-    <span class="kicker">Say hello</span>
-    <h2>Let's talk.</h2>
-    <p>I am finishing a Master of Climate Solutions at UC Berkeley and looking toward climate disaster management, board and commission service, and doctoral work. Always glad to talk shop, or trade notes on what is coming up in the garden.</p>
+    <h2>Say hello!</h2>
+    <p>I'm always happy to connect with people working on climate, environmental compliance, and emergency preparedness. Reach out about collaborations, speaking, or just to compare notes.</p>
     <div class="foot-contact">
-      <a href="mailto:delany_broome@berkeley.edu">Email</a>
+      <a href="mailto:delanybroome@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/delany-broome/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://substack.com/@delanybroome" target="_blank" rel="noopener">Substack</a>
       <a href="cv.html">CV</a>
@@ -509,6 +290,11 @@ footer p{max-width:56ch;opacity:.82;font-size:1.05rem;margin-bottom:34px}
     entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
   },{threshold:.14});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const nav=document.querySelector('nav'),menuBtn=nav.querySelector('.menu-btn');
+  const setMenu=open=>{nav.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'Close':'Menu';};
+  menuBtn.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 </script>
 </body>
 </html>
