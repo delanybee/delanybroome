@@ -169,7 +169,7 @@ section{padding-block:var(--section)}
 .heronames h1{font-size:var(--t-display);font-weight:280;letter-spacing:-.035em;line-height:.9}
 .herosub{max-width:var(--read);margin:var(--s6) auto 0;text-align:center}
 .herosub .kicker{margin-bottom:var(--s4)}
-.herosub .line{display:block;font-family:var(--serif);font-style:italic;font-weight:330;font-variation-settings:"SOFT" 100;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.45;color:var(--forest)}
+.herosub .line{display:block;font-family:var(--serif);font-style:italic;font-weight:300;font-variation-settings:"SOFT" 100;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.45;color:var(--accent)}
 
 /* ---------- cards (shared) ---------- */
 .pcard,.wcard{
